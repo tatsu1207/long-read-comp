@@ -1,0 +1,7 @@
+name: smk-humann
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  - python=3.12
+  - humann=3.9

@@ -1,0 +1,8 @@
+name: smk-assembly-short
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  - megahit=1.2.9
+  - spades=4.0.0
+  - seqkit=2.8.0

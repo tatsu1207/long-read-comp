@@ -1,0 +1,7 @@
+name: smk-amr
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  - abricate=1.0.1
+  - ncbi-amrfinderplus=3.12.8

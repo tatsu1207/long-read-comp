@@ -1,0 +1,11 @@
+name: smk-qc
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  - fastp=0.23.4
+  - nanoplot=1.42.0
+  - chopper=0.9.0
+  - seqkit=2.8.0
+  - multiqc=1.21
+  - python-kaleido=0.2.1

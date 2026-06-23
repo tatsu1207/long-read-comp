@@ -1,0 +1,8 @@
+name: smk-hostremoval
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  - bowtie2=2.5.3
+  - minimap2=2.28
+  - samtools=1.20

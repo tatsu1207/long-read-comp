@@ -1,0 +1,6 @@
+name: smk-assembly-ont
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  - flye=2.9.4

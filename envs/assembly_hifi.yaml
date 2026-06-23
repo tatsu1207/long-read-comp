@@ -1,0 +1,10 @@
+name: smk-assembly-hifi
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  - gfatools=0.5
+  - git
+  - make
+  - zlib
+  - libgcc-ng

@@ -1,0 +1,122 @@
+# =============================================================================
+# Shotgun Metagenomics Multi-Platform Comparison Pipeline
+# =============================================================================
+
+samples:
+  C:
+    host: cow
+    illumina:
+      r1: data/C-illumina_1.fastq.gz
+      r2: data/C-illumina_2.fastq.gz
+    pacbio: data/C-PacBio.hifi_reads.fastq.gz
+    ont: data/C-ONT.fastq.gz
+  P:
+    host: pig
+    illumina:
+      r1: data/P-illumina_1.fastq.gz
+      r2: data/P-illumina_2.fastq.gz
+    pacbio: data/P-PacBio.hifi_reads.fastq.gz
+    ont: data/P-ONT.fastq.gz
+  DF:
+    host: human
+    illumina:
+      r1: data/DF-illumina_1.fastq.gz
+      r2: data/DF-illumina_2.fastq.gz
+    pacbio: data/DF-PacBio.hifi_reads.fastq.gz
+    ont: data/DF-ONT.fastq.gz
+
+# Host genome URLs (NCBI)
+host_genomes:
+  cow:
+    url: "https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/002/263/795/GCF_002263795.3_ARS-UCD2.0/GCF_002263795.3_ARS-UCD2.0_genomic.fna.gz"
+    name: "ARS-UCD2.0"
+  pig:
+    url: "https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/003/025/GCF_000003025.6_Sscrofa11.1/GCF_000003025.6_Sscrofa11.1_genomic.fna.gz"
+    name: "Sscrofa11.1"
+  human:
+    url: "https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/001/405/GCF_000001405.40_GRCh38.p14/GCF_000001405.40_GRCh38.p14_genomic.fna.gz"
+    name: "GRCh38.p14"
+
+# Database paths
+databases:
+  kraken2: "db/kraken2_standard"
+  metaphlan: "db/metaphlan4"
+  humann_nucleotide: "db/humann3/chocophlan/chocophlan"
+  humann_protein: "db/humann3/uniref/uniref"
+  gtdbtk: "db/gtdbtk"
+  amrfinderplus: "db/amrfinderplus"
+
+# QC parameters
+qc:
+  fastp:
+    qualified_quality_phred: 20
+    length_required: 50
+    dedup: true
+  chopper:
+    min_quality: 10
+    min_length: 1000
+  pacbio:
+    min_length: 1000
+
+# Assembly parameters
+assembly:
+  megahit:
+    min_contig_len: 1000
+    extra: "--presets meta-large"
+  metaspades:
+    min_contig_len: 1000
+    extra: "--only-assembler"
+  metaflye:
+    min_contig_len: 1000
+    extra: "--meta --min-overlap 1000"
+  hifiasm_meta:
+    extra: ""
+
+# Binning parameters
+binning:
+  metabat2:
+    min_contig_len: 1500
+  semibin2:
+    environment: "global"
+  dastool:
+    score_threshold: 0.5
+  checkm2:
+    completeness_threshold: 50
+    contamination_threshold: 10
+  drep:
+    completeness: 50
+    contamination: 10
+    ani: 0.95
+
+# Kraken2 / Bracken
+taxonomy:
+  kraken2:
+    confidence: 0.0
+    min_hit_groups: 2
+  bracken:
+    read_length: 150
+    threshold: 10
+    level: "S"
+
+# Threads
+threads:
+  fastp: 16
+  bowtie2: 32
+  minimap2: 32
+  kraken2: 32
+  metaphlan: 16
+  humann: 16
+  megahit: 64
+  metaspades: 64
+  metaflye: 64
+  hifiasm_meta: 64
+  metabat2: 16
+  semibin2: 32
+  checkm2: 32
+  gtdbtk: 32
+  samtools: 8
+
+# Figure output
+figures:
+  format: ["pdf", "svg"]
+  dpi: 300

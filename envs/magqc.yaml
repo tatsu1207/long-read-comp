@@ -1,0 +1,9 @@
+name: smk-magqc
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  - checkm2=1.0.2
+  - quast=5.2.0
+  - gtdbtk=2.4.0
+  - drep=3.5.0
